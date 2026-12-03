@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+:root {
+  --bg-room: #060607;
+  --bg-elevated: #0b0b0d;
+  --bg-storyboard: #100e0c;
+  --ink: #f2efe9;
+  --muted: #8c8881;
+  --accent: #e63946;
+  --accent-rgb: 230, 57, 70;
+  --amber: #e8a849;
+  --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-room);
+  color: var(--ink);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-room);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: #060607;
+}
+
+.font-display {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
+}
+
+.font-mono-tech {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.text-outline-ivory {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(242, 239, 233, 0.55);
+  transition: color 0.35s var(--ease-cinema), -webkit-text-stroke-color 0.35s ease;
+}
+
+.text-outline-ivory:hover,
+.group:hover .text-outline-ivory {
+  color: var(--ink);
+  -webkit-text-stroke-color: var(--ink);
+}
+
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.04;
+  background-image: radial-gradient(rgba(242, 239, 233, 0.75) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 10px,
+    rgba(242, 239, 233, 0.16) 10px,
+    rgba(242, 239, 233, 0.16) 22px,
+    transparent 22px,
+    transparent 32px
+  );
+  height: 10px;
+}
+
+.clapper-stripes {
+  background: repeating-linear-gradient(
+    -55deg,
+    #f2efe9 0px,
+    #f2efe9 14px,
+    #111113 14px,
+    #111113 28px
+  );
+}
+
+.pass-wireframe {
+  filter: grayscale(1) contrast(1.45) brightness(0.42);
+}
+.pass-clay {
+  filter: grayscale(1) contrast(1.22) brightness(1.06);
+}
+.pass-toon {
+  filter: contrast(2.25) saturate(1.45) brightness(1.04);
+}
+
+/* Native Dialog Rules (Modern Web Guidance) */
+dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(242, 239, 233, 0.16);
+  border-radius: 1rem;
+  background: #0b0b0d;
+  color: var(--ink);
+  max-width: min(980px, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  width: 100%;
+  box-shadow: 0 36px 100px rgba(0, 0, 0, 0.85);
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(4, 4, 5, 0.86);
+  backdrop-filter: blur(10px);
+}
+
+/* Motion Gating & Scroll-Entry Effects */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes tally-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .tally-blink {
+    animation: tally-pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes film-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: film-marquee 30s linear infinite;
+  }
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes reveal-up-view {
+    from {
+      opacity: 0;
+      transform: translateY(36px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .scroll-reveal {
+      animation: reveal-up-view linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 36%;
+    }
+  }
+
+  .js-reveal-pending {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.75s var(--ease-cinema), transform 0.75s var(--ease-cinema);
+  }
+
+  .js-reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body.motion-paused .tally-blink,
+body.motion-paused .marquee-track,
+body.motion-paused .scroll-reveal {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
