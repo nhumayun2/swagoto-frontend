@@ -962,6 +962,14 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit {
   submitChangePassword(): void {
     this.pwError.set('');
     this.pwSuccess.set('');
+    if (!this.pwForm.currentPassword) {
+      this.pwError.set('Please enter your current password.');
+      return;
+    }
+    if (this.pwForm.newPassword.length < 8) {
+      this.pwError.set('New password must be at least 8 characters long.');
+      return;
+    }
     if (this.pwForm.newPassword !== this.pwForm.confirmPassword) {
       this.pwError.set('New password and confirmation do not match.');
       return;
@@ -975,7 +983,12 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit {
       },
       error: (err) => {
         this.saving.set(false);
-        this.pwError.set(err?.error?.message || 'Password update failed.');
+        const validationErrors = err?.error?.errors
+          ? Object.values(err.error.errors).flat().join(' ')
+          : '';
+        this.pwError.set(
+          err?.error?.message || validationErrors || err?.error?.title || 'Password update failed.'
+        );
       },
     });
   }
